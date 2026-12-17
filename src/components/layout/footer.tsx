@@ -16,6 +16,8 @@ const company = [
   { label: "About", href: "/about" },
   { label: "Work", href: "/work" },
   { label: "Products", href: "/products" },
+  { label: "Industries", href: "/industries" },
+  { label: "Insights", href: "/insights" },
   { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
@@ -36,7 +38,7 @@ export function Footer() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="mb-4 [&_span]:text-white [&_svg_path:first-child]:fill-orange">
-              <Logo />
+              <Logo variant="on-dark" />
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-gray-400">
               AI agents, workflow automations and custom software for US

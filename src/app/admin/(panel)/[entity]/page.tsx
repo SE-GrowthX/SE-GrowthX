@@ -6,6 +6,12 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export const instant = false;
 
+const STATUS_LABEL = {
+  is_published: "Published",
+  is_visible: "Visible",
+  is_active: "Active",
+} as const;
+
 export default async function EntityListPage({
   params,
 }: {
@@ -20,7 +26,7 @@ export default async function EntityListPage({
   const { data } = await supabase
     .from(config.table)
     .select("*")
-    .order("display_order", { ascending: true });
+    .order(config.orderColumn ?? "display_order", { ascending: true });
   const rows = (data ?? []) as unknown as Record<string, unknown>[];
   const canWrite = canWriteEntity(staff, config);
 
@@ -68,14 +74,14 @@ export default async function EntityListPage({
                       {String(row[config.nameField] ?? "Untitled")}
                     </Link>
                   </td>
-                  <td className="px-4 py-3 text-gray-600">{String(row.display_order ?? 0)}</td>
+                  <td className="px-4 py-3 text-gray-600">{String(row.display_order ?? "—")}</td>
                   <td className="px-4 py-3">
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
                         live ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-600"
                       }`}
                     >
-                      {live ? (config.statusField === "is_visible" ? "Visible" : "Published") : "Draft"}
+                      {live ? STATUS_LABEL[config.statusField] : "Draft"}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-gray-500">

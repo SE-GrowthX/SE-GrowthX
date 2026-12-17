@@ -1,12 +1,13 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { canWriteEntity, requireStaff } from "./auth";
 import { getEntityConfig } from "./config";
 import { logActivity } from "./activity";
 import { formDataToValues, parseEntityForm, type FormValues } from "./form";
+import { REDIRECTS_CACHE_TAG } from "@/lib/redirects/cache";
 
 export interface EntityFormState {
   status: "idle" | "saved" | "error";
@@ -70,6 +71,7 @@ export async function saveEntity(
 
   revalidatePath(`/admin/${slug}`);
   for (const path of config.publicPaths) revalidatePath(path);
+  if (config.table === "redirects") updateTag(REDIRECTS_CACHE_TAG);
 
   if (isNew) redirect(`/admin/${slug}/${savedId}?saved=1`);
 

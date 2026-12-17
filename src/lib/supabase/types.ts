@@ -413,6 +413,30 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["form_submissions"]["Insert"]>;
         Relationships: [];
       };
+      redirects: {
+        Row: {
+          id: string;
+          source_path: string;
+          destination: string;
+          status_code: number;
+          is_active: boolean;
+          note: string | null;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          source_path: string;
+          destination: string;
+          status_code?: number;
+          is_active?: boolean;
+          note?: string | null;
+          created_by?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["redirects"]["Insert"]>;
+        Relationships: [];
+      };
     };
     Views: { [_ in never]: never };
     Functions: { [_ in never]: never };

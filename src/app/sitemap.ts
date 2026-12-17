@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
+import { loadMarkdownCollection } from "@/lib/content/markdown";
 
 // Public pages only. Excluded on purpose: /admin (noindex), /thank-you (noindex)
 // and /404. Case study and product detail pages get added once their routes exist.
@@ -21,11 +22,23 @@ const ROUTES: { path: string; priority: number }[] = [
   { path: "/privacy", priority: 0.3 },
   { path: "/terms", priority: 0.3 },
   { path: "/accessibility", priority: 0.3 },
+  { path: "/for-agencies", priority: 0.8 },
+  { path: "/for-saas", priority: 0.8 },
+  { path: "/industries", priority: 0.7 },
+  { path: "/insights", priority: 0.7 },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return ROUTES.map(({ path, priority }) => ({
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const industries = await loadMarkdownCollection<{ draft?: boolean }>("industries");
+  const posts = await loadMarkdownCollection<{ draft?: boolean }>("blog");
+
+  const paths = [
+    ...ROUTES.map((route) => route.path),
+    ...industries.map((item) => `/industries/${item.slug}`),
+    ...posts.map((post) => `/insights/${post.slug}`),
+  ];
+
+  return paths.map((path) => ({
     url: new URL(path, siteConfig.url).toString(),
-    priority,
   }));
 }

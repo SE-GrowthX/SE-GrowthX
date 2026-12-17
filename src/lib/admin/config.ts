@@ -39,11 +39,12 @@ export type FieldDef =
 
 export interface EntityConfig {
   slug: string;
-  table: "services" | "case_studies" | "products" | "testimonials" | "team_members";
+  table: "services" | "case_studies" | "products" | "testimonials" | "team_members" | "redirects";
   label: string;
   singular: string;
   nameField: string;
-  statusField: "is_published" | "is_visible";
+  statusField: "is_published" | "is_visible" | "is_active";
+  orderColumn?: string;
   writeRoles: readonly UserRole[];
   teamScoped: boolean;
   publicPaths: readonly string[];
@@ -160,6 +161,35 @@ const ENTITIES: readonly EntityConfig[] = [
         : null,
   },
   {
+    slug: "redirects",
+    table: "redirects",
+    label: "Redirects",
+    singular: "redirect",
+    nameField: "source_path",
+    statusField: "is_active",
+    orderColumn: "created_at",
+    writeRoles: ["admin"],
+    teamScoped: false,
+    publicPaths: [],
+    fields: [
+      { name: "source_path", label: "From path", type: "text", required: true, help: "Starts with /. Example: /old-page" },
+      { name: "destination", label: "To", type: "url", required: true, help: "A path on this site (/services) or a full https:// URL." },
+      { name: "status_code", label: "Status code", type: "number", required: true, min: 301, max: 308, help: "Use 301 for permanent moves, 302 or 307 for temporary." },
+      { name: "note", label: "Note", type: "textarea", help: "Why this redirect exists. Internal only." },
+      { name: "is_active", label: "Active", type: "checkbox", help: "Turn off to disable without deleting." },
+    ],
+    validate: (row) => {
+      const source = String(row.source_path ?? "");
+      const destination = String(row.destination ?? "");
+      if (![301, 302, 307, 308].includes(Number(row.status_code))) {
+        return "Status code must be 301, 302, 307 or 308.";
+      }
+      if (source === destination) return "A redirect cannot point to itself.";
+      if (!source.startsWith("/")) return "From path must start with /.";
+      return null;
+    },
+  },
+  {
     slug: "team",
     table: "team_members",
     label: "Team",
@@ -237,5 +267,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { href: "/admin/testimonials", label: "Testimonials", roles: ALL_ROLES },
   { href: "/admin/team", label: "Team", roles: ALL_ROLES },
   { href: "/admin/media", label: "Media", roles: MEDIA_WRITE_ROLES },
+  { href: "/admin/redirects", label: "Redirects", roles: ["admin"] },
   { href: "/admin/settings", label: "Site settings", roles: ["admin", "editor"] },
 ];

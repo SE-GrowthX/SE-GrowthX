@@ -1,7 +1,28 @@
 import type { NextConfig } from "next";
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
-const nextConfig: NextConfig = {
+// Outreach domains send traffic to the main site. Each path is kept.
+const MAIN_SITE = "https://segrowthx.com";
+const OUTREACH_HOSTS = [
+  "segrowthxtech.com",
+  "www.segrowthxtech.com",
+  "segrowthxstudio.com",
+  "www.segrowthxstudio.com",
+];
+
+// Dev and production builds use separate output folders. Running "next build" while
+// "next dev" is running overwrites the dev server output and causes constant page reloads.
+const nextConfig = (phase: string): NextConfig => ({
+  distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next" : ".next-build",
   cacheComponents: true,
+  async redirects() {
+    return OUTREACH_HOSTS.map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host", value: host }],
+      destination: MAIN_SITE + "/:path*",
+      permanent: true,
+    }));
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
@@ -21,6 +42,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-};
+});
 
 export default nextConfig;
