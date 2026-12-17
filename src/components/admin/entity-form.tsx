@@ -6,6 +6,7 @@ import type { FieldDef } from "@/lib/admin/config";
 import type { EntityFormState } from "@/lib/admin/entity-actions";
 import type { FormValues } from "@/lib/admin/form";
 import { Notice } from "./notice";
+import { IMAGE_FILE_SUFFIX } from "@/lib/admin/form";
 
 const INPUT =
   "mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-charcoal focus:border-orange focus:ring-1 focus:ring-orange";
@@ -92,6 +93,30 @@ function FieldInput({ field, value }: { field: FieldDef; value: string }) {
             </option>
           ))}
         </select>
+        {help}
+      </div>
+    );
+  }
+
+  if (field.type === "image") {
+    return (
+      <div>
+        {label}
+        {value && (
+          <div className="mt-2 flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element -- preview of a stored R2 image */}
+            <img src={value} alt="" className="h-20 w-32 rounded-md border border-gray-200 object-cover" />
+            <p className="break-all text-xs text-gray-500">Current image: {value}</p>
+          </div>
+        )}
+        <input type="hidden" name={field.name} value={value} />
+        <input
+          id={id}
+          name={field.name + IMAGE_FILE_SUFFIX}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          className="mt-2 block w-full text-sm text-charcoal file:mr-4 file:rounded-lg file:border-0 file:bg-gray-100 file:px-4 file:py-2 file:text-sm file:font-medium hover:file:bg-gray-200"
+        />
         {help}
       </div>
     );

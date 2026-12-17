@@ -9,7 +9,7 @@ const INPUT =
   "mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-charcoal focus:border-orange focus:ring-1 focus:ring-orange";
 
 const ERRORS: Record<string, string> = {
-  file: "Choose a JPEG, PNG, WebP or GIF image under 5 MB.",
+  file: "Choose a JPEG, PNG or WebP image under 5 MB.",
   alt: "Alt text is required. Describe what the image shows.",
   upload: "Upload failed. Try again.",
   permission: "Your role cannot upload media.",
@@ -38,7 +38,7 @@ export default async function MediaPage({
     <div>
       <h1 className="text-2xl font-bold tracking-tight text-charcoal">Media library</h1>
       <p className="mt-1 text-sm text-gray-500">
-        Upload images here, then paste the URL into a content form. Every image needs alt text.
+        Images are converted to WebP and stored in Cloudflare R2. Every image needs alt text.
       </p>
 
       <div className="mt-6 space-y-4">
@@ -50,7 +50,7 @@ export default async function MediaPage({
         <form action={uploadMedia} className="mt-6 grid gap-4 rounded-xl border border-gray-200 bg-white p-6 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
           <div>
             <label htmlFor="file" className="block text-sm font-medium text-charcoal">Image</label>
-            <input id="file" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required className={INPUT} />
+            <input id="file" name="file" type="file" accept="image/jpeg,image/png,image/webp" required className={INPUT} />
           </div>
           <div>
             <label htmlFor="alt_text" className="block text-sm font-medium text-charcoal">Alt text <span className="text-red-600">*</span></label>

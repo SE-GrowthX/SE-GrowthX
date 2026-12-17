@@ -1,0 +1,23 @@
+# Run with:  docker compose --env-file .env.production up -d --build
+# The env file holds your real values. Do not commit it.
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+        NEXT_PUBLIC_SITE_NAME: ${NEXT_PUBLIC_SITE_NAME}
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        NEXT_PUBLIC_GTM_ID: ${NEXT_PUBLIC_GTM_ID}
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+        NEXT_PUBLIC_CAL_LINK_SOFTWARE_AI: ${NEXT_PUBLIC_CAL_LINK_SOFTWARE_AI}
+        NEXT_PUBLIC_CAL_LINK_DESIGN: ${NEXT_PUBLIC_CAL_LINK_DESIGN}
+        NEXT_PUBLIC_CAL_LINK_VIDEO: ${NEXT_PUBLIC_CAL_LINK_VIDEO}
+        NEXT_PUBLIC_CAL_LINK_MARKETING: ${NEXT_PUBLIC_CAL_LINK_MARKETING}
+    env_file:
+      - .env.production
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

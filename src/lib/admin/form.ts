@@ -5,6 +5,9 @@ export type FormValues = Record<string, string>;
 
 type ParseResult = { row: Row } | { error: string };
 
+// Form field name for the file picker of an image field, e.g. cover_image_url__file.
+export const IMAGE_FILE_SUFFIX = "__file";
+
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const URL_PATTERN = /^(https:\/\/|\/)[^\s]*$/;
@@ -41,6 +44,13 @@ function parseField(field: FieldDef, formData: FormData): { value: unknown; erro
     } catch {
       return { value: null, error: `${field.label} is not valid JSON.` };
     }
+  }
+
+  if (field.type === "image") {
+    // The file itself is uploaded before parsing; this field carries the stored URL.
+    if (!text) return { value: null };
+    if (!URL_PATTERN.test(text)) return { value: null, error: `${field.label} has an invalid image address.` };
+    return { value: text };
   }
 
   if (field.type === "number") {

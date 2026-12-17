@@ -57,6 +57,7 @@ export interface Database {
           bio: string | null;
           team: TeamName;
           avatar_url: string | null;
+          avatar_alt: string | null;
           linkedin_url: string | null;
           display_order: number;
           is_visible: boolean;
@@ -70,6 +71,7 @@ export interface Database {
           bio?: string | null;
           team: TeamName;
           avatar_url?: string | null;
+          avatar_alt?: string | null;
           linkedin_url?: string | null;
           display_order?: number;
           is_visible?: boolean;
@@ -141,6 +143,7 @@ export interface Database {
           results: { metric: string; value: string; change?: string }[];
           testimonial_id: string | null;
           cover_image_url: string | null;
+          cover_image_alt: string | null;
           gallery: string[];
           featured: boolean;
           display_order: number;
@@ -167,6 +170,7 @@ export interface Database {
           results?: { metric: string; value: string; change?: string }[];
           testimonial_id?: string | null;
           cover_image_url?: string | null;
+          cover_image_alt?: string | null;
           gallery?: string[];
           featured?: boolean;
           display_order?: number;
@@ -226,6 +230,7 @@ export interface Database {
           author_title: string;
           company: string;
           avatar_url: string | null;
+          has_written_permission: boolean;
           quote: string;
           rating: number | null;
           display_pages: string[];
@@ -240,6 +245,7 @@ export interface Database {
           author_title: string;
           company: string;
           avatar_url?: string | null;
+          has_written_permission?: boolean;
           quote: string;
           rating?: number | null;
           display_pages?: string[];

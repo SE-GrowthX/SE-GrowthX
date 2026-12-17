@@ -14,6 +14,8 @@ const OUTREACH_HOSTS = [
 // "next dev" is running overwrites the dev server output and causes constant page reloads.
 const nextConfig = (phase: string): NextConfig => ({
   distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next" : ".next-build",
+  // Standalone output lets the Docker image run without the full node_modules tree.
+  output: "standalone",
   cacheComponents: true,
   async redirects() {
     return OUTREACH_HOSTS.map((host) => ({

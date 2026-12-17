@@ -6,8 +6,10 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { canWriteEntity, requireStaff } from "./auth";
 import { getEntityConfig } from "./config";
 import { logActivity } from "./activity";
-import { formDataToValues, parseEntityForm, type FormValues } from "./form";
+import { formDataToValues, IMAGE_FILE_SUFFIX, parseEntityForm, type FormValues } from "./form";
 import { REDIRECTS_CACHE_TAG } from "@/lib/redirects/cache";
+import { isAcceptedImage, uploadImage } from "@/lib/storage/r2";
+
 
 export interface EntityFormState {
   status: "idle" | "saved" | "error";
@@ -32,6 +34,22 @@ export async function saveEntity(
   const staff = await requireStaff();
   if (!canWriteEntity(staff, config)) {
     return fail("Your role cannot edit this content.", values);
+  }
+
+  // Upload any chosen image files to R2 and store the resulting URL in the field.
+  for (const field of config.fields) {
+    if (field.type !== "image") continue;
+    const file = formData.get(field.name + IMAGE_FILE_SUFFIX);
+    if (!(file instanceof File) || file.size === 0) continue;
+    if (!isAcceptedImage(file)) {
+      return fail(`${field.label}: choose a JPEG, PNG or WebP image under 5 MB.`, values);
+    }
+    try {
+      const image = await uploadImage(file);
+      formData.set(field.name, image.url);
+    } catch {
+      return fail(`${field.label} upload failed. Check the storage settings and try again.`, values);
+    }
   }
 
   const parsed = parseEntityForm(config, formData);

@@ -35,7 +35,8 @@ export type FieldDef =
       help?: string;
     }
   | { name: string; label: string; type: "lines"; help?: string }
-  | { name: string; label: string; type: "json"; help?: string };
+  | { name: string; label: string; type: "json"; help?: string }
+  | { name: string; label: string; type: "image"; help?: string };
 
 export interface EntityConfig {
   slug: string;
@@ -84,8 +85,8 @@ const ENTITIES: readonly EntityConfig[] = [
   {
     slug: "case-studies",
     table: "case_studies",
-    label: "Case studies",
-    singular: "case study",
+    label: "Work",
+    singular: "work item",
     nameField: "title",
     statusField: "is_published",
     writeRoles: ["admin", "editor", "team_lead"],
@@ -102,7 +103,7 @@ const ENTITIES: readonly EntityConfig[] = [
       { name: "challenge", label: "Challenge", type: "textarea" },
       { name: "solution", label: "Solution", type: "textarea" },
       { name: "tech_stack", label: "Tech stack", type: "lines", help: "One per line." },
-      { name: "cover_image_url", label: "Cover image URL", type: "url", help: "Upload in Media, then paste the URL here." },
+      { name: "cover_image_url", label: "Cover image", type: "image", help: "Upload a JPEG, PNG or WebP up to 5 MB. Saved as WebP." },
       { name: "cover_image_alt", label: "Cover image alt text", type: "text", altFor: "cover_image_url" },
       { name: "display_order", label: "Display order", type: "number", required: true, min: 0, max: 999 },
       { name: "meta_title", label: "SEO title", type: "text" },
@@ -204,7 +205,7 @@ const ENTITIES: readonly EntityConfig[] = [
       { name: "role", label: "Job title", type: "text", required: true },
       { name: "team", label: "Team", type: "select", options: TEAM_OPTIONS, required: true },
       { name: "bio", label: "Bio", type: "textarea" },
-      { name: "avatar_url", label: "Photo URL", type: "url", help: "Upload in Media, then paste the URL here." },
+      { name: "avatar_url", label: "Photo", type: "image", help: "Upload a JPEG, PNG or WebP up to 5 MB. Saved as WebP." },
       { name: "avatar_alt", label: "Photo alt text", type: "text", altFor: "avatar_url" },
       { name: "linkedin_url", label: "LinkedIn URL", type: "url" },
       { name: "display_order", label: "Display order", type: "number", required: true, min: 0, max: 999 },
@@ -261,7 +262,7 @@ const ALL_ROLES: readonly UserRole[] = ["admin", "editor", "team_lead", "sales"]
 export const NAV_ITEMS: readonly NavItem[] = [
   { href: "/admin", label: "Overview", roles: ALL_ROLES },
   { href: "/admin/leads", label: "Leads", roles: ALL_ROLES },
-  { href: "/admin/case-studies", label: "Case studies", roles: ALL_ROLES },
+  { href: "/admin/case-studies", label: "Work", roles: ALL_ROLES },
   { href: "/admin/services", label: "Services", roles: ALL_ROLES },
   { href: "/admin/products", label: "Products", roles: ALL_ROLES },
   { href: "/admin/testimonials", label: "Testimonials", roles: ALL_ROLES },

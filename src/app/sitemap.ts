@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { loadMarkdownCollection } from "@/lib/content/markdown";
+import { listPublishedWork } from "@/lib/work/data";
 
 // Public pages only. Excluded on purpose: /admin (noindex), /thank-you (noindex)
 // and /404. Case study and product detail pages get added once their routes exist.
@@ -32,8 +33,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const industries = await loadMarkdownCollection<{ draft?: boolean }>("industries");
   const posts = await loadMarkdownCollection<{ draft?: boolean }>("blog");
 
+  // If the database is unreachable at build time, the sitemap still builds without work items.
+  const work = await listPublishedWork().catch(() => []);
+
   const paths = [
     ...ROUTES.map((route) => route.path),
+    ...work.map((item) => `/work/${item.slug}`),
     ...industries.map((item) => `/industries/${item.slug}`),
     ...posts.map((post) => `/insights/${post.slug}`),
   ];
