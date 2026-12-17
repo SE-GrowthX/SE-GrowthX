@@ -29,8 +29,11 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // Protect /admin routes — redirect to login if not authenticated
-  if (request.nextUrl.pathname.startsWith("/admin") && !user) {
+  const { pathname } = request.nextUrl;
+  const isProtected =
+    pathname.startsWith("/admin") && !pathname.startsWith("/admin/login");
+
+  if (isProtected && !user) {
     const loginUrl = new URL("/admin/login", request.url);
     loginUrl.searchParams.set("redirect", request.nextUrl.pathname);
     return NextResponse.redirect(loginUrl);

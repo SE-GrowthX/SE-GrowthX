@@ -47,6 +47,7 @@ export interface Database {
           avatar_url?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["users"]["Insert"]>;
+        Relationships: [];
       };
       team_members: {
         Row: {
@@ -76,6 +77,7 @@ export interface Database {
         Update: Partial<
           Database["public"]["Tables"]["team_members"]["Insert"]
         >;
+        Relationships: [];
       };
       services: {
         Row: {
@@ -121,6 +123,7 @@ export interface Database {
           is_published?: boolean;
         };
         Update: Partial<Database["public"]["Tables"]["services"]["Insert"]>;
+        Relationships: [];
       };
       case_studies: {
         Row: {
@@ -176,6 +179,7 @@ export interface Database {
         Update: Partial<
           Database["public"]["Tables"]["case_studies"]["Insert"]
         >;
+        Relationships: [];
       };
       products: {
         Row: {
@@ -213,6 +217,7 @@ export interface Database {
           is_published?: boolean;
         };
         Update: Partial<Database["public"]["Tables"]["products"]["Insert"]>;
+        Relationships: [];
       };
       testimonials: {
         Row: {
@@ -244,6 +249,7 @@ export interface Database {
         Update: Partial<
           Database["public"]["Tables"]["testimonials"]["Insert"]
         >;
+        Relationships: [];
       };
       leads: {
         Row: {
@@ -285,6 +291,7 @@ export interface Database {
           referrer?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["leads"]["Insert"]>;
+        Relationships: [];
       };
       lead_notes: {
         Row: {
@@ -301,6 +308,7 @@ export interface Database {
           content: string;
         };
         Update: Partial<Database["public"]["Tables"]["lead_notes"]["Insert"]>;
+        Relationships: [];
       };
       site_settings: {
         Row: {
@@ -319,6 +327,7 @@ export interface Database {
         Update: Partial<
           Database["public"]["Tables"]["site_settings"]["Insert"]
         >;
+        Relationships: [];
       };
       media: {
         Row: {
@@ -345,6 +354,7 @@ export interface Database {
           uploaded_by?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["media"]["Insert"]>;
+        Relationships: [];
       };
       activity_log: {
         Row: {
@@ -367,6 +377,7 @@ export interface Database {
         Update: Partial<
           Database["public"]["Tables"]["activity_log"]["Insert"]
         >;
+        Relationships: [];
       };
       content_versions: {
         Row: {
@@ -387,8 +398,11 @@ export interface Database {
         Update: Partial<
           Database["public"]["Tables"]["content_versions"]["Insert"]
         >;
+        Relationships: [];
       };
     };
+    Views: { [_ in never]: never };
+    Functions: { [_ in never]: never };
     Enums: {
       user_role: UserRole;
       team_name: TeamName;
