@@ -32,7 +32,7 @@ export default async function DashboardPage() {
           <div key={stat.label} className="rounded-xl border border-gray-200 bg-white p-6">
             <dt className="text-sm font-medium text-gray-500">{stat.label}</dt>
             <dd className="mt-2 text-3xl font-bold text-charcoal">{stat.value}</dd>
-            <Link href={stat.href} className="mt-3 inline-block text-sm font-medium text-orange hover:text-orange-hover">
+            <Link href={stat.href} className="mt-3 inline-block text-sm font-medium text-orange-dark hover:text-orange-hover">
               View →
             </Link>
           </div>

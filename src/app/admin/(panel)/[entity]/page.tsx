@@ -31,7 +31,7 @@ export default async function EntityListPage({
         {canWrite && (
           <Link
             href={`/admin/${entity}/new`}
-            className="inline-flex h-10 items-center justify-center rounded-lg bg-orange px-4 text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-orange-dark px-4 text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
           >
             New {config.singular}
           </Link>
@@ -63,7 +63,7 @@ export default async function EntityListPage({
                   <td className="px-4 py-3">
                     <Link
                       href={`/admin/${entity}/${String(row.id)}`}
-                      className="font-medium text-charcoal hover:text-orange"
+                      className="font-medium text-charcoal hover:text-orange-dark"
                     >
                       {String(row[config.nameField] ?? "Untitled")}
                     </Link>

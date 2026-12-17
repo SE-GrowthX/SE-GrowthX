@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import { ContactForm } from "@/components/forms/contact-form";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
-  description:
-    "Get in touch with SE GrowthX. Book a free strategy call or send us a message.",
-};
+  description: "Get in touch with SE GrowthX. Book a free strategy call or send us a message.",
+  path: "/contact",
+});
 
 const calLinks = [
   { team: "Software & AI", link: siteConfig.cal.softwareAi },
@@ -82,7 +82,7 @@ export default async function ContactPage({
                         rel="noopener noreferrer"
                         data-track-event="cta_click"
                         data-track-location={`contact_cal_${item.team.toLowerCase().replace(/\W+/g, "_")}`}
-                        className="rounded-lg bg-orange px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-orange-hover"
+                        className="rounded-lg bg-orange-dark px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-orange-hover"
                       >
                         Book a call
                       </Link>
@@ -103,7 +103,7 @@ export default async function ContactPage({
                         href={`mailto:${siteConfig.email}`}
                         data-track-event="contact_click"
                         data-track-location="contact_email"
-                        className="text-sm text-orange hover:text-orange-hover"
+                        className="text-sm text-orange-dark hover:text-orange-hover"
                       >
                         {siteConfig.email}
                       </a>
@@ -118,9 +118,9 @@ export default async function ContactPage({
                     <dd className="text-sm text-charcoal">{siteConfig.address}</dd>
                   </div>
                   <div>
-                    <dt className="text-sm font-medium text-gray-500">Hours</dt>
+                    <dt className="text-sm font-medium text-gray-500">Availability</dt>
                     <dd className="text-sm text-charcoal">
-                      Monday – Friday, 9 AM – 6 PM ET (US Eastern)
+                      Based in Chattogram, Bangladesh. We schedule calls with US business hours in mind.
                     </dd>
                   </div>
                 </dl>

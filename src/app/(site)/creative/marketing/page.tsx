@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { ProcessSteps } from "@/components/sections/process-steps";
 import { FAQSection } from "@/components/sections/faq-section";
 import { CTASection } from "@/components/sections/cta-section";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Digital Marketing",
-  description:
-    "SEO, paid ads, social media, and email marketing for US businesses. Monthly retainers with clear KPIs.",
-};
+  description: "SEO, paid ads, social media, and email marketing for US businesses. Monthly retainers with clear KPIs.",
+  path: "/creative/marketing",
+});
 
 const services = [
   {
@@ -59,7 +59,7 @@ export default function MarketingPage() {
             <div className="mt-8">
               <Link
                 href="/contact?service=marketing"
-                className="inline-flex h-12 items-center justify-center rounded-lg bg-orange px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
+                className="inline-flex h-12 items-center justify-center rounded-lg bg-orange-dark px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
               >
                 Book a free strategy call
               </Link>
@@ -100,7 +100,7 @@ export default function MarketingPage() {
           </p>
           <Link
             href="/pricing"
-            className="mt-4 inline-block text-sm font-medium text-orange hover:text-orange-hover"
+            className="mt-4 inline-block text-sm font-medium text-orange-dark hover:text-orange-hover"
           >
             See full pricing →
           </Link>

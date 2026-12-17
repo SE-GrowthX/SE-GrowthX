@@ -1,24 +1,24 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { CTASection } from "@/components/sections/cta-section";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Creative Studio",
-  description:
-    "Design, video, and marketing from the same team that builds your software. Fast turnaround, flexible pricing.",
-};
+  description: "Design, video, and marketing from the same team that builds your software. Fast turnaround, flexible pricing.",
+  path: "/creative",
+});
 
 const creativeServices = [
   {
     title: "Graphic Design",
     description:
-      "Branding, social media, presentations, print — delivered in 24–48 hours.",
+      "Branding, social media, presentations, print — delivered on a turnaround TODO_REAL_CONTENT.",
     href: "/creative/design",
   },
   {
     title: "Video Editing",
     description:
-      "Social reels, YouTube edits, motion graphics, brand videos — 48–72 hour turnaround.",
+      "Social reels, YouTube edits, motion graphics, brand videos — turnaround TODO_REAL_CONTENT.",
     href: "/creative/video",
   },
   {
@@ -32,7 +32,7 @@ const creativeServices = [
 const whyCreative = [
   {
     title: "Fast turnaround",
-    description: "Most deliverables in 24–72 hours.",
+    description: "Turnaround: TODO_REAL_CONTENT.",
   },
   {
     title: "Flexible",
@@ -73,13 +73,13 @@ export default function CreativePage() {
                 href={item.href}
                 className="group rounded-xl border border-gray-200 bg-white p-8 transition-shadow hover:shadow-md"
               >
-                <h2 className="text-xl font-semibold text-charcoal group-hover:text-orange">
+                <h2 className="text-xl font-semibold text-charcoal group-hover:text-orange-dark">
                   {item.title}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-gray-600">
                   {item.description}
                 </p>
-                <span className="mt-6 inline-block text-sm font-medium text-orange">
+                <span className="mt-6 inline-block text-sm font-medium text-orange-dark">
                   Learn more →
                 </span>
               </Link>

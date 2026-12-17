@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { ServicePage } from "@/components/sections/service-page";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Workflow Automation",
-  description:
-    "CRM, lead routing, and document automation for US businesses. Connect your tools into automated workflows. Starting at $1,500.",
-};
+  description: "CRM, lead routing, and document automation for US businesses. Connect your tools into automated workflows. Starting at $1,500.",
+  path: "/services/automation",
+});
 
 export default function AutomationPage() {
   return (
     <ServicePage
+      path="/services/automation"
       title="Workflow Automation"
       whoItsFor="Businesses drowning in manual data entry, copy-pasting between tools, and repetitive tasks that eat up hours every week."
       problem="Your team wastes time on tasks that software should handle: updating spreadsheets, routing leads, sending follow-ups, generating reports. Every hour spent on busywork is an hour not spent on clients."

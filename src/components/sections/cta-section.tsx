@@ -27,7 +27,7 @@ export function CTASection({
             href={ctaHref}
             data-track-event="cta_click"
             data-track-location="section_cta"
-            className="inline-flex h-12 items-center justify-center rounded-lg bg-orange px-8 text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
+            className="inline-flex h-12 items-center justify-center rounded-lg bg-orange-dark px-8 text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
           >
             {ctaLabel}
           </Link>

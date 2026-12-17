@@ -55,7 +55,7 @@ export default async function SettingsPage({
         {canEdit && (
           <button
             type="submit"
-            className="inline-flex h-11 items-center justify-center rounded-lg bg-orange px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
+            className="inline-flex h-11 items-center justify-center rounded-lg bg-orange-dark px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
           >
             Save settings
           </button>

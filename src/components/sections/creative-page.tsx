@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo/jsonld";
 import { ProcessSteps } from "./process-steps";
 import { FAQSection } from "./faq-section";
 import { CTASection } from "./cta-section";
 
 interface CreativePageProps {
   title: string;
+  path: string;
   subtitle: string;
   whoItsFor: string;
   process: { title: string; description: string }[];
@@ -17,6 +20,7 @@ interface CreativePageProps {
 
 export function CreativePage({
   title,
+  path,
   subtitle,
   whoItsFor,
   process,
@@ -32,6 +36,16 @@ export function CreativePage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          serviceJsonLd({ name: title, description: whoItsFor, path }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Creative Studio", path: "/creative" },
+            { name: title, path },
+          ]),
+        ]}
+      />
       {/* Hero */}
       <section className="bg-white py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -50,7 +64,7 @@ export function CreativePage({
             <div className="mt-8">
               <Link
                 href={contactHref}
-                className="inline-flex h-12 items-center justify-center rounded-lg bg-orange px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
+                className="inline-flex h-12 items-center justify-center rounded-lg bg-orange-dark px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
               >
                 Book a free strategy call
               </Link>
@@ -98,7 +112,7 @@ export function CreativePage({
           </p>
           <Link
             href="/pricing"
-            className="mt-4 inline-block text-sm font-medium text-orange hover:text-orange-hover"
+            className="mt-4 inline-block text-sm font-medium text-orange-dark hover:text-orange-hover"
           >
             See full pricing →
           </Link>

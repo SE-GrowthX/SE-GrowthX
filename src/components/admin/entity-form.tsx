@@ -68,7 +68,7 @@ function FieldInput({ field, value }: { field: FieldDef; value: string }) {
           name={field.name}
           type="checkbox"
           defaultChecked={value === "on"}
-          className="mt-1 h-4 w-4 rounded border-gray-300 text-orange focus:ring-orange"
+          className="mt-1 h-4 w-4 rounded border-gray-300 text-orange-dark focus:ring-orange"
         />
         <div>
           <label htmlFor={id} className="text-sm font-medium text-charcoal">
@@ -154,7 +154,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex h-11 items-center justify-center rounded-lg bg-orange px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-hover disabled:opacity-60"
+      className="inline-flex h-11 items-center justify-center rounded-lg bg-orange-dark px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-hover disabled:opacity-60"
     >
       {pending ? "Saving…" : "Save changes"}
     </button>

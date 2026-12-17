@@ -1,53 +1,75 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
+  CONSENT_CHANGED_EVENT,
   OPEN_CONSENT_EVENT,
   applyConsent,
   gpcEnabled,
-  readConsentCookie,
+  parseConsentCookie,
   writeConsentCookie,
 } from "@/lib/consent/consent";
 
 type Choice = { analytics: boolean; marketing: boolean };
 
+const NO_CHOICE: Choice = { analytics: false, marketing: false };
 const BUTTON =
   "inline-flex h-11 items-center justify-center rounded-lg px-5 text-sm font-semibold transition-colors";
 
+// Subscribes to cookie changes and to the event the banner opens from.
+// Used instead of effects so that no state is set during an effect.
+function subscribeToConsent(onChange: () => void) {
+  window.addEventListener(CONSENT_CHANGED_EVENT, onChange);
+  return () => window.removeEventListener(CONSENT_CHANGED_EVENT, onChange);
+}
+
+function readCookies() {
+  return document.cookie;
+}
+
+function serverCookies() {
+  return "";
+}
+
+function subscribeNoop() {
+  return () => {};
+}
+
 export function ConsentBanner() {
-  const [open, setOpen] = useState(false);
+  const cookies = useSyncExternalStore(subscribeToConsent, readCookies, serverCookies);
+  const gpc = useSyncExternalStore(subscribeNoop, gpcEnabled, () => false);
+  const saved = parseConsentCookie(cookies);
+
+  const [forceOpen, setForceOpen] = useState(false);
   const [editing, setEditing] = useState(false);
-  const [choice, setChoice] = useState<Choice>({ analytics: false, marketing: false });
-  const [gpc, setGpc] = useState(false);
+  const [draft, setDraft] = useState<Choice>(NO_CHOICE);
 
+  // The footer's "Cookie settings" link reopens the banner in manage mode.
   useEffect(() => {
-    const isGpc = gpcEnabled();
-    setGpc(isGpc);
-    const saved = readConsentCookie();
-    if (saved) {
-      setChoice({ analytics: saved.analytics, marketing: saved.marketing && !isGpc });
-    } else {
-      setOpen(true);
-    }
-
     function openSettings() {
+      setDraft(parseConsentCookie(document.cookie) ?? NO_CHOICE);
       setEditing(true);
-      setOpen(true);
+      setForceOpen(true);
     }
     window.addEventListener(OPEN_CONSENT_EVENT, openSettings);
     return () => window.removeEventListener(OPEN_CONSENT_EVENT, openSettings);
   }, []);
 
+  const open = !saved || forceOpen;
+  if (!open) return null;
+
   function save(next: Choice) {
     const final = { analytics: next.analytics, marketing: next.marketing && !gpc };
     writeConsentCookie(final);
     applyConsent(final);
-    setChoice(final);
-    setOpen(false);
+    setForceOpen(false);
     setEditing(false);
   }
 
-  if (!open) return null;
+  function startManaging() {
+    setDraft(saved ?? NO_CHOICE);
+    setEditing(true);
+  }
 
   return (
     <div
@@ -77,9 +99,9 @@ export function ConsentBanner() {
             <label className="flex items-start gap-3 text-sm text-charcoal">
               <input
                 type="checkbox"
-                checked={choice.analytics}
-                onChange={(e) => setChoice({ ...choice, analytics: e.target.checked })}
-                className="mt-1 h-4 w-4 rounded border-gray-300 text-orange focus:ring-orange"
+                checked={draft.analytics}
+                onChange={(e) => setDraft({ ...draft, analytics: e.target.checked })}
+                className="mt-1 h-4 w-4 rounded border-gray-300 text-orange-dark focus:ring-orange"
               />
               <span>
                 <span className="font-medium">Analytics</span>
@@ -89,10 +111,10 @@ export function ConsentBanner() {
             <label className="flex items-start gap-3 text-sm text-charcoal">
               <input
                 type="checkbox"
-                checked={choice.marketing && !gpc}
+                checked={draft.marketing && !gpc}
                 disabled={gpc}
-                onChange={(e) => setChoice({ ...choice, marketing: e.target.checked })}
-                className="mt-1 h-4 w-4 rounded border-gray-300 text-orange focus:ring-orange disabled:opacity-50"
+                onChange={(e) => setDraft({ ...draft, marketing: e.target.checked })}
+                className="mt-1 h-4 w-4 rounded border-gray-300 text-orange-dark focus:ring-orange disabled:opacity-50"
               />
               <span>
                 <span className="font-medium">Marketing</span>
@@ -112,7 +134,7 @@ export function ConsentBanner() {
           </button>
           <button
             type="button"
-            onClick={() => save({ analytics: false, marketing: false })}
+            onClick={() => save(NO_CHOICE)}
             className={`${BUTTON} border border-charcoal text-charcoal hover:bg-gray-50`}
           >
             Reject non-essential
@@ -120,15 +142,15 @@ export function ConsentBanner() {
           {editing ? (
             <button
               type="button"
-              onClick={() => save(choice)}
-              className={`${BUTTON} bg-orange text-white hover:bg-orange-hover`}
+              onClick={() => save(draft)}
+              className={`${BUTTON} bg-orange-dark text-white hover:bg-orange-hover`}
             >
               Save my choices
             </button>
           ) : (
             <button
               type="button"
-              onClick={() => setEditing(true)}
+              onClick={startManaging}
               className={`${BUTTON} text-charcoal underline underline-offset-4 hover:text-orange`}
             >
               Manage choices

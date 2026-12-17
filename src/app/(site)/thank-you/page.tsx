@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import { LeadConversion } from "@/components/tracking/lead-conversion";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Thank You",
   description: "Thank you for reaching out. We'll get back to you soon.",
-};
+  path: "/thank-you",
+  noindex: true,
+});
 
 export default function ThankYouPage() {
   return (
@@ -41,7 +43,7 @@ export default function ThankYouPage() {
             rel="noopener noreferrer"
             data-track-event="cta_click"
             data-track-location="thank_you_software_ai"
-            className="inline-flex h-10 items-center justify-center rounded-lg bg-orange px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-orange-dark px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
           >
             Book a call — Software & AI
           </Link>
@@ -57,7 +59,7 @@ export default function ThankYouPage() {
           </Link>
         </div>
         <div className="mt-8">
-          <Link href="/" className="text-sm font-medium text-orange hover:text-orange-hover">
+          <Link href="/" className="text-sm font-medium text-orange-dark hover:text-orange-hover">
             ← Back to homepage
           </Link>
         </div>

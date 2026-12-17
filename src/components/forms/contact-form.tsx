@@ -1,10 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useSyncExternalStore } from "react";
 import { useFormStatus } from "react-dom";
 import { submitContact, type ContactFormState } from "@/app/(site)/contact/actions";
-import { readAttribution, type Attribution } from "@/lib/tracking/attribution";
+import {
+  STORAGE_KEY,
+  parseAttribution,
+  type Attribution,
+} from "@/lib/tracking/attribution";
 import { TurnstileWidget } from "./turnstile-widget";
 
 const SERVICE_OPTIONS = [
@@ -27,6 +31,10 @@ const BUDGET_OPTIONS = [
 
 const INITIAL: ContactFormState = { status: "idle", attempt: 0 };
 
+function noopSubscribe() {
+  return () => {};
+}
+
 const INPUT =
   "mt-1 block w-full rounded-lg border bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-gray-400 focus:border-orange focus:ring-1 focus:ring-orange";
 
@@ -37,11 +45,14 @@ interface ContactFormProps {
 
 export function ContactForm({ defaultService, turnstileSiteKey }: ContactFormProps) {
   const [state, formAction] = useActionState(submitContact, INITIAL);
-  const [attribution, setAttribution] = useState<Attribution>({});
-
-  useEffect(() => {
-    setAttribution(readAttribution());
-  }, []);
+  // Reads the saved attribution on the client only. The server snapshot is null,
+  // so the hidden fields start empty and fill in after hydration.
+  const storedAttribution = useSyncExternalStore(
+    noopSubscribe,
+    () => window.sessionStorage.getItem(STORAGE_KEY),
+    () => null
+  );
+  const attribution: Attribution = parseAttribution(storedAttribution);
 
   const values = state.values ?? {};
   const errors = state.fieldErrors ?? {};
@@ -96,7 +107,7 @@ export function ContactForm({ defaultService, turnstileSiteKey }: ContactFormPro
 
       <p className="text-xs text-gray-500">
         We use your details only to reply to your message. Read our{" "}
-        <Link href="/privacy" className="font-medium text-orange hover:text-orange-hover">
+        <Link href="/privacy" className="font-medium text-orange-dark hover:text-orange-hover">
           Privacy Policy
         </Link>
         .
@@ -205,7 +216,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-orange px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-hover disabled:opacity-60"
+      className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-orange-dark px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-hover disabled:opacity-60"
     >
       {pending ? "Sending…" : "Send message"}
     </button>

@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { CreativePage } from "@/components/sections/creative-page";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Graphic Design",
-  description:
-    "Branding, social media, presentations, and print design. 24–48 hour turnaround. Per-item or monthly retainer.",
-};
+  description: "Branding, social media, presentations, and print design. TODO_REAL_CONTENT turnaround. Per-item or monthly retainer.",
+  path: "/creative/design",
+});
 
 export default function DesignPage() {
   return (
     <CreativePage
+      path="/creative/design"
       title="Graphic Design"
-      subtitle="Branding, social media, presentations, and print — delivered in 24–48 hours."
+      subtitle="Branding, social media, presentations, and print. Turnaround: TODO_REAL_CONTENT"
       whoItsFor="For agencies, startups, and businesses that need consistent, high-quality design without hiring a full-time designer."
       formPreselect="design"
       process={[
@@ -23,7 +24,7 @@ export default function DesignPage() {
         {
           title: "First draft",
           description:
-            "We deliver the first version in 24–48 hours.",
+            "First-version turnaround: TODO_REAL_CONTENT.",
         },
         {
           title: "Revisions",

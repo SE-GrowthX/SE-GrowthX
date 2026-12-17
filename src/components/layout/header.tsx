@@ -14,14 +14,16 @@ export function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
-    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
+  // Close the mobile menu when the route changes, without an effect.
+  const [shownPath, setShownPath] = useState(pathname);
+  if (pathname !== shownPath) {
+    setShownPath(pathname);
     setMobileOpen(false);
-  }, [pathname]);
+  }
 
   return (
     <>
@@ -42,7 +44,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   className={`rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-gray-100 hover:text-charcoal ${
-                    active ? "text-orange" : "text-gray-600"
+                    active ? "text-orange-dark" : "text-gray-600"
                   }`}
                 >
                   {item.label}
@@ -56,7 +58,7 @@ export function Header() {
               href="/contact"
               data-track-event="cta_click"
               data-track-location="header"
-              className="hidden rounded-lg bg-orange px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-hover sm:inline-flex"
+              className="hidden rounded-lg bg-orange-dark px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-hover sm:inline-flex"
             >
               Book a call
             </Link>

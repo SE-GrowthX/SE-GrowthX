@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { CTASection } from "@/components/sections/cta-section";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Work",
-  description:
-    "Portfolio and case studies from SE GrowthX. AI agents, automation, web apps, design, video, and marketing.",
-};
+  description: "Portfolio and case studies from SE GrowthX. AI agents, automation, web apps, design, video, and marketing.",
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (
@@ -49,7 +49,7 @@ export default function WorkPage() {
               >
                 <div className="aspect-video bg-gray-200" />
                 <div className="p-6">
-                  <p className="text-xs font-medium uppercase tracking-wider text-orange">
+                  <p className="text-xs font-medium uppercase tracking-wider text-orange-dark">
                     TODO_REAL_CONTENT
                   </p>
                   <h3 className="mt-2 text-lg font-semibold text-charcoal">
@@ -60,7 +60,7 @@ export default function WorkPage() {
                   </p>
                   <Link
                     href={`/work/project-${i}`}
-                    className="mt-4 inline-block text-sm font-medium text-orange hover:text-orange-hover"
+                    className="mt-4 inline-block text-sm font-medium text-orange-dark hover:text-orange-hover"
                   >
                     View case study →
                   </Link>

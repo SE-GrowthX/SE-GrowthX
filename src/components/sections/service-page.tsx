@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo/jsonld";
 import { ProcessSteps } from "./process-steps";
 import { FAQSection } from "./faq-section";
 import { CTASection } from "./cta-section";
@@ -10,6 +12,7 @@ interface UseCase {
 
 interface ServicePageProps {
   title: string;
+  path: string;
   whoItsFor: string;
   problem: string;
   deliverables: string[];
@@ -24,6 +27,7 @@ interface ServicePageProps {
 
 export function ServicePage({
   title,
+  path,
   whoItsFor,
   problem,
   deliverables,
@@ -37,6 +41,16 @@ export function ServicePage({
 }: ServicePageProps) {
   return (
     <>
+      <JsonLd
+        data={[
+          serviceJsonLd({ name: title, description: whoItsFor, path }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: title, path },
+          ]),
+        ]}
+      />
       {/* Hero */}
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -73,7 +87,7 @@ export function ServicePage({
             {deliverables.map((item) => (
               <li key={item} className="flex items-start gap-3">
                 <svg
-                  className="mt-0.5 h-5 w-5 shrink-0 text-orange"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-orange-dark"
                   fill="none"
                   viewBox="0 0 24 24"
                   strokeWidth={2}
@@ -142,7 +156,7 @@ export function ServicePage({
           <p className="mt-4 text-lg text-gray-600">{pricing}</p>
           <Link
             href="/pricing"
-            className="mt-4 inline-block text-sm font-medium text-orange hover:text-orange-hover"
+            className="mt-4 inline-block text-sm font-medium text-orange-dark hover:text-orange-hover"
           >
             See full pricing →
           </Link>

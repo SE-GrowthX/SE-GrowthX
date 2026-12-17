@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { ServicePage } from "@/components/sections/service-page";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Web & SaaS Development",
-  description:
-    "Custom web apps, MVPs, and dashboards for US businesses. From idea to production in weeks. Starting at $3,000.",
-};
+  description: "Custom web apps, MVPs, and dashboards for US businesses. From idea to production in weeks. Starting at $3,000.",
+  path: "/services/web-saas",
+});
 
 export default function WebSaasPage() {
   return (
     <ServicePage
+      path="/services/web-saas"
       title="Web & SaaS Development"
       whoItsFor="Startups that need an MVP fast. Agencies that need a white-label dashboard. Businesses that have outgrown spreadsheets and need a custom tool."
       problem="Off-the-shelf tools don't fit your workflow. You need something custom, but hiring a full dev team is expensive and slow. You need a partner who can go from idea to production in weeks."

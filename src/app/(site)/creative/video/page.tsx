@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { CreativePage } from "@/components/sections/creative-page";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Video Editing",
-  description:
-    "Social reels, YouTube edits, motion graphics, and brand videos. 48–72 hour turnaround.",
-};
+  description: "Social reels, YouTube edits, motion graphics, and brand videos. turnaround TODO_REAL_CONTENT.",
+  path: "/creative/video",
+});
 
 export default function VideoPage() {
   return (
     <CreativePage
+      path="/creative/video"
       title="Video Editing"
-      subtitle="Social reels, YouTube edits, motion graphics, and brand videos — 48–72 hour turnaround."
+      subtitle="Social reels, YouTube edits, motion graphics, and brand videos — turnaround TODO_REAL_CONTENT."
       whoItsFor="For creators, agencies, and businesses that need polished video content without hiring an in-house editor."
       formPreselect="video"
       process={[
@@ -23,7 +24,7 @@ export default function VideoPage() {
         {
           title: "First draft",
           description:
-            "We deliver the first cut in 48–72 hours.",
+            "First-cut turnaround: TODO_REAL_CONTENT.",
         },
         {
           title: "Revisions",
@@ -59,7 +60,7 @@ export default function VideoPage() {
         },
       ]}
       ctaTitle="Need video content?"
-      ctaSubtitle="Send us your footage and we'll turn it around in 48–72 hours."
+      ctaSubtitle="Send us your footage and we'll turn it around in TODO_REAL_CONTENT."
     />
   );
 }

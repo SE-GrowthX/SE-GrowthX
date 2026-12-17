@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { ProcessSteps } from "@/components/sections/process-steps";
 import { CTASection } from "@/components/sections/cta-section";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About",
-  description:
-    "SE GrowthX is a technology and creative services team in Chattogram, Bangladesh. We build AI agents, software, and creative content for US businesses.",
-};
+  description: "SE GrowthX is a technology and creative services team in Chattogram, Bangladesh. We build AI agents, software, and creative content for US businesses.",
+  path: "/about",
+});
 
 const values = [
   {

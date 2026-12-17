@@ -66,6 +66,12 @@ export async function submitContact(
   const supabase = await createServerSupabaseClient();
   const { error } = await supabase.from("leads").insert({ ...lead, team });
   if (error) {
+    console.error("[contact] lead insert failed:", {
+      code: error.code,
+      message: error.message,
+      details: error.details,
+      hint: error.hint,
+    });
     return failure(previous, "We could not save your message. Please try again or email hello@segrowthx.com.", values);
   }
 

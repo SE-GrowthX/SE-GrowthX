@@ -26,7 +26,7 @@ export function Logo({ className = "" }: { className?: string }) {
         />
       </svg>
       <span className="text-xl font-bold tracking-tight text-charcoal">
-        SE <span className="text-orange">GrowthX</span>
+        SE <span className="text-orange-dark">GrowthX</span>
       </span>
     </Link>
   );

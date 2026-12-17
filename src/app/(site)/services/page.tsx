@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { CTASection } from "@/components/sections/cta-section";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Services",
-  description:
-    "AI agents, workflow automation, and custom web/SaaS development for US businesses. Fixed-scope projects from $1,500.",
-};
+  description: "AI agents, workflow automation, and custom web/SaaS development for US businesses. Fixed-scope projects from $1,500.",
+  path: "/services",
+});
 
 const services = [
   {
@@ -53,17 +53,17 @@ export default function ServicesPage() {
                 className="group relative flex flex-col rounded-xl border border-gray-200 bg-white p-8 transition-shadow hover:shadow-md"
               >
                 {item.tag && (
-                  <span className="absolute -top-3 left-6 rounded-full bg-orange px-3 py-1 text-xs font-semibold text-white">
+                  <span className="absolute -top-3 left-6 rounded-full bg-orange-dark px-3 py-1 text-xs font-semibold text-white">
                     {item.tag}
                   </span>
                 )}
-                <h2 className="text-xl font-semibold text-charcoal group-hover:text-orange">
+                <h2 className="text-xl font-semibold text-charcoal group-hover:text-orange-dark">
                   {item.title}
                 </h2>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-gray-600">
                   {item.description}
                 </p>
-                <span className="mt-6 text-sm font-medium text-orange">
+                <span className="mt-6 text-sm font-medium text-orange-dark">
                   Learn more →
                 </span>
               </Link>
@@ -73,7 +73,7 @@ export default function ServicesPage() {
             Need design, video, or marketing? Visit our{" "}
             <Link
               href="/creative"
-              className="font-medium text-orange hover:text-orange-hover"
+              className="font-medium text-orange-dark hover:text-orange-hover"
             >
               Creative Studio
             </Link>

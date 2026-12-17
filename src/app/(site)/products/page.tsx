@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { CTASection } from "@/components/sections/cta-section";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Products",
-  description:
-    "Our own products — tools and platforms built by SE GrowthX. Live, beta, and coming soon.",
-};
+  description: "Our own products — tools and platforms built by SE GrowthX. Live, beta, and coming soon.",
+  path: "/products",
+});
 
 const statusColors: Record<string, string> = {
   Live: "bg-green-100 text-green-800",
@@ -74,7 +74,7 @@ export default function ProductsPage() {
             Want early access?{" "}
             <Link
               href="/contact"
-              className="font-medium text-orange hover:text-orange-hover"
+              className="font-medium text-orange-dark hover:text-orange-hover"
             >
               Get in touch
             </Link>{" "}

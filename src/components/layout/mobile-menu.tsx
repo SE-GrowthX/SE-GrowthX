@@ -79,7 +79,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                 key={item.href}
                 href={item.href}
                 className={`rounded-lg px-4 py-3 text-base font-medium transition-colors hover:bg-gray-100 ${
-                  active ? "bg-orange/5 text-orange" : "text-gray-700"
+                  active ? "bg-orange/5 text-orange-dark" : "text-gray-700"
                 }`}
                 onClick={onClose}
               >
@@ -90,7 +90,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           <div className="mt-4 border-t pt-4">
             <Link
               href="/contact"
-              className="flex w-full items-center justify-center rounded-lg bg-orange px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-orange-hover"
+              className="flex w-full items-center justify-center rounded-lg bg-orange-dark px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-orange-hover"
               onClick={onClose}
             >
               Book a free strategy call

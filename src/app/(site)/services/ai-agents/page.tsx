@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { ServicePage } from "@/components/sections/service-page";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "AI Agents & Chatbots",
-  description:
-    "Custom AI chatbots and agents for US businesses. Lead qualification, customer support, and internal assistants. Starting at $1,500.",
-};
+  description: "Custom AI chatbots and agents for US businesses. Lead qualification, customer support, and internal assistants. Starting at $1,500.",
+  path: "/services/ai-agents",
+});
 
 export default function AIAgentsPage() {
   return (
     <ServicePage
+      path="/services/ai-agents"
       title="AI Agents & Chatbots"
       whoItsFor="US small agencies, SaaS startups, and service businesses that want to automate customer interactions without hiring more people."
       problem="Your team answers the same questions every day. Leads go cold because nobody replied fast enough. Support tickets pile up. You need help that scales — without scaling headcount."

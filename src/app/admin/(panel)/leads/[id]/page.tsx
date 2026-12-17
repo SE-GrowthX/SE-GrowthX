@@ -107,7 +107,7 @@ export default async function LeadDetailPage({
                 ))}
               </select>
               {canEdit && (
-                <button type="submit" className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-orange text-sm font-semibold text-white hover:bg-orange-hover">
+                <button type="submit" className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-orange-dark text-sm font-semibold text-white hover:bg-orange-hover">
                   Update status
                 </button>
               )}

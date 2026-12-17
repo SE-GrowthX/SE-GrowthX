@@ -87,7 +87,7 @@ export default async function LeadsPage({
             {leads.map((lead) => (
               <tr key={lead.id} className="hover:bg-gray-50">
                 <td className="px-4 py-3">
-                  <Link href={`/admin/leads/${lead.id}`} className="font-medium text-charcoal hover:text-orange">
+                  <Link href={`/admin/leads/${lead.id}`} className="font-medium text-charcoal hover:text-orange-dark">
                     {lead.full_name}
                   </Link>
                 </td>

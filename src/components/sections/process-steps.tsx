@@ -30,7 +30,7 @@ export function ProcessSteps({
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
             <div key={i} className="relative">
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-orange text-sm font-bold text-white">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-orange-dark text-sm font-bold text-white">
                 {i + 1}
               </div>
               <h3 className="text-lg font-semibold text-charcoal">

@@ -6,12 +6,20 @@ export interface Attribution {
   referrer?: string;
 }
 
-const STORAGE_KEY = "sg_attribution";
+export const STORAGE_KEY = "sg_attribution";
+
+export function parseAttribution(raw: string | null): Attribution {
+  if (!raw) return {};
+  try {
+    return JSON.parse(raw) as Attribution;
+  } catch {
+    return {};
+  }
+}
 
 export function readAttribution(): Attribution {
   try {
-    const stored = window.sessionStorage.getItem(STORAGE_KEY);
-    return stored ? (JSON.parse(stored) as Attribution) : {};
+    return parseAttribution(window.sessionStorage.getItem(STORAGE_KEY));
   } catch {
     return {};
   }

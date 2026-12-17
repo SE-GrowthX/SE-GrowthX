@@ -1,8 +1,16 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/sections/page-hero";
 import { ProcessSteps } from "@/components/sections/process-steps";
 import { FAQSection } from "@/components/sections/faq-section";
 import { CTASection } from "@/components/sections/cta-section";
+
+export const metadata = pageMetadata({
+  title: "AI agents and custom software for US businesses",
+  description:
+    "We design and build AI chatbots, workflow automations and SaaS products for US businesses. Fixed-scope projects from $1,500. Weekly demos. You own the code.",
+  path: "/",
+});
 
 const problems = [
   {
@@ -186,13 +194,13 @@ export default function Home() {
                 href={item.href}
                 className="group rounded-xl border border-gray-200 bg-white p-8 transition-shadow hover:shadow-md"
               >
-                <h3 className="text-lg font-semibold text-charcoal group-hover:text-orange">
+                <h3 className="text-lg font-semibold text-charcoal group-hover:text-orange-dark">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">
                   {item.description}
                 </p>
-                <span className="mt-4 inline-block text-sm font-medium text-orange">
+                <span className="mt-4 inline-block text-sm font-medium text-orange-dark">
                   Learn more →
                 </span>
               </Link>
@@ -202,7 +210,7 @@ export default function Home() {
             Also explore our{" "}
             <Link
               href="/creative"
-              className="font-medium text-orange hover:text-orange-hover"
+              className="font-medium text-orange-dark hover:text-orange-hover"
             >
               Creative Studio
             </Link>{" "}
@@ -226,7 +234,7 @@ export default function Home() {
               >
                 <div className="aspect-video bg-gray-200" />
                 <div className="p-6">
-                  <p className="text-xs font-medium uppercase tracking-wider text-orange">
+                  <p className="text-xs font-medium uppercase tracking-wider text-orange-dark">
                     TODO_REAL_CONTENT
                   </p>
                   <h3 className="mt-2 text-lg font-semibold text-charcoal">
@@ -242,7 +250,7 @@ export default function Home() {
           <div className="mt-8 text-center">
             <Link
               href="/work"
-              className="text-sm font-medium text-orange hover:text-orange-hover"
+              className="text-sm font-medium text-orange-dark hover:text-orange-hover"
             >
               View all work →
             </Link>

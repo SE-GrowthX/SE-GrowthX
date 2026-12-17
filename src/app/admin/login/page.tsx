@@ -62,7 +62,7 @@ export default async function LoginPage({
           </div>
           <button
             type="submit"
-            className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-orange text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
+            className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-orange-dark text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
           >
             Sign in
           </button>

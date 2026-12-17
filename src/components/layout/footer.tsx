@@ -63,8 +63,8 @@ export function Footer() {
                   {siteConfig.phone}
                 </a>
               </p>
-              <p className="text-gray-500">{siteConfig.location}</p>
-              <p className="text-gray-500">US-hours availability</p>
+              <p className="text-gray-400">{siteConfig.location}</p>
+              <p className="text-gray-400">US-hours availability</p>
             </div>
           </div>
 
@@ -130,7 +130,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gray-700 pt-8 sm:flex-row">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-400">
             &copy; {CURRENT_YEAR} SE GrowthX. All rights reserved.
           </p>
           <div className="flex gap-6">
@@ -139,7 +139,7 @@ export function Footer() {
                 href={siteConfig.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-500 transition-colors hover:text-white"
+                className="text-gray-400 transition-colors hover:text-white"
                 aria-label="LinkedIn"
               >
                 <svg

@@ -56,7 +56,7 @@ export default async function MediaPage({
             <label htmlFor="alt_text" className="block text-sm font-medium text-charcoal">Alt text <span className="text-red-600">*</span></label>
             <input id="alt_text" name="alt_text" type="text" required maxLength={300} className={INPUT} />
           </div>
-          <button type="submit" className="inline-flex h-10 items-center justify-center rounded-lg bg-orange px-5 text-sm font-semibold text-white hover:bg-orange-hover">
+          <button type="submit" className="inline-flex h-10 items-center justify-center rounded-lg bg-orange-dark px-5 text-sm font-semibold text-white hover:bg-orange-hover">
             Upload
           </button>
         </form>
