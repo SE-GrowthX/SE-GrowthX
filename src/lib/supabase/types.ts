@@ -400,6 +400,19 @@ export interface Database {
         >;
         Relationships: [];
       };
+      form_submissions: {
+        Row: {
+          id: string;
+          ip_hash: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          ip_hash: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["form_submissions"]["Insert"]>;
+        Relationships: [];
+      };
     };
     Views: { [_ in never]: never };
     Functions: { [_ in never]: never };
