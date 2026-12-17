@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./logo";
 import { siteConfig } from "@/lib/site-config";
+import { CookieSettingsButton } from "@/components/consent/cookie-settings-button";
 
 const services = [
   { label: "AI Agents & Chatbots", href: "/services/ai-agents" },
@@ -45,6 +46,8 @@ export function Footer() {
               <p>
                 <a
                   href={`mailto:${siteConfig.email}`}
+                  data-track-event="contact_click"
+                  data-track-location="footer_email"
                   className="transition-colors hover:text-white"
                 >
                   {siteConfig.email}
@@ -53,6 +56,8 @@ export function Footer() {
               <p>
                 <a
                   href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+                  data-track-event="contact_click"
+                  data-track-location="footer_phone"
                   className="transition-colors hover:text-white"
                 >
                   {siteConfig.phone}
@@ -114,6 +119,12 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <CookieSettingsButton label="Cookie settings" />
+              </li>
+              <li>
+                <CookieSettingsButton label="Do not sell or share my personal information" />
+              </li>
             </ul>
           </div>
         </div>

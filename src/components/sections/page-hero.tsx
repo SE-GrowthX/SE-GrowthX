@@ -35,6 +35,8 @@ export function PageHero({
               {primaryCta && (
                 <Link
                   href={primaryCta.href}
+                  data-track-event="cta_click"
+                  data-track-location="hero_primary"
                   className="inline-flex h-12 items-center justify-center rounded-lg bg-orange px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
                 >
                   {primaryCta.label}

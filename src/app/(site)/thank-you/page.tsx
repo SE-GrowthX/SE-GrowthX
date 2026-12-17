@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
+import { LeadConversion } from "@/components/tracking/lead-conversion";
 
 export const metadata: Metadata = {
   title: "Thank You",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 export default function ThankYouPage() {
   return (
     <section className="flex min-h-[70vh] items-center justify-center bg-white py-16">
+      <LeadConversion />
       <div className="mx-auto max-w-lg px-4 text-center sm:px-6">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
           <svg
@@ -20,11 +22,7 @@ export default function ThankYouPage() {
             stroke="currentColor"
             aria-hidden="true"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M4.5 12.75l6 6 9-13.5"
-            />
+            <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
         </div>
         <h1 className="mt-6 text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">
@@ -41,6 +39,8 @@ export default function ThankYouPage() {
             href={siteConfig.cal.softwareAi}
             target="_blank"
             rel="noopener noreferrer"
+            data-track-event="cta_click"
+            data-track-location="thank_you_software_ai"
             className="inline-flex h-10 items-center justify-center rounded-lg bg-orange px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-hover"
           >
             Book a call — Software & AI
@@ -49,16 +49,15 @@ export default function ThankYouPage() {
             href={siteConfig.cal.design}
             target="_blank"
             rel="noopener noreferrer"
+            data-track-event="cta_click"
+            data-track-location="thank_you_creative"
             className="inline-flex h-10 items-center justify-center rounded-lg border border-gray-200 px-6 text-sm font-semibold text-charcoal transition-colors hover:bg-gray-50"
           >
             Book a call — Creative Studio
           </Link>
         </div>
         <div className="mt-8">
-          <Link
-            href="/"
-            className="text-sm font-medium text-orange hover:text-orange-hover"
-          >
+          <Link href="/" className="text-sm font-medium text-orange hover:text-orange-hover">
             ← Back to homepage
           </Link>
         </div>

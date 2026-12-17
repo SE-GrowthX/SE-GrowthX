@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
+import { CONSENT_BOOTSTRAP_SCRIPT } from "@/lib/consent/bootstrap-script";
 import "./globals.css";
 
 const inter = Inter({
@@ -29,6 +31,9 @@ export default function RootLayout({
         <a href="#main-content" className="skip-to-content">
           Skip to content
         </a>
+        <Script id="consent-default" strategy="beforeInteractive">
+          {CONSENT_BOOTSTRAP_SCRIPT}
+        </Script>
         {children}
       </body>
     </html>
