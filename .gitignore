@@ -47,7 +47,6 @@ next-env.d.ts
 /.impeccable
 /docs/
 /assets/
-/content/
 /.prettierignore
 /.prettierrc
 AGENTS.md
