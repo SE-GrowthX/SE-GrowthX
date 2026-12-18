@@ -10,10 +10,11 @@ const OUTREACH_HOSTS = [
   "www.segrowthxstudio.com",
 ];
 
-// Dev and production builds use separate output folders. Running "next build" while
-// "next dev" is running overwrites the dev server output and causes constant page reloads.
+// Dev server and production builds use separate output folders, so running "next build"
+// while "next dev" is running cannot overwrite the dev server files. Production keeps the
+// standard ".next" folder that Vercel and the Dockerfile expect.
 const nextConfig = (phase: string): NextConfig => ({
-  distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next" : ".next-build",
+  distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
   // Standalone output lets the Docker image run without the full node_modules tree.
   output: "standalone",
   cacheComponents: true,

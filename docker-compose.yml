@@ -3,6 +3,7 @@
 
 services:
   web:
+    image: ${DOCKER_IMAGE:-segrowthx-web:latest}
     build:
       context: .
       args:
@@ -19,5 +20,5 @@ services:
     env_file:
       - .env.production
     ports:
-      - "3000:3000"
+      - "${WEB_PORT:-3000}:3000"
     restart: unless-stopped
